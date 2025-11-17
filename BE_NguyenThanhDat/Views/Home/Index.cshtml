@@ -1,0 +1,16 @@
+﻿@model IEnumerable<BE_NguyenThanhDat.Models.Product>
+
+<h2>Sản phẩm mới nhất</h2>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-3" style="border:1px solid #ddd; margin:5px; padding:10px;">
+            <h4>@item.ProductName</h4>
+            <p>Giá: @item.ProductPrice</p>
+            <p>
+                @Html.ActionLink("Xem chi tiết", "Details", "Product", new { id = item.ProductID }, null)
+            </p>
+        </div>
+    }
+</div>
